@@ -6,8 +6,8 @@ import { PlatilloAleatorioComponent } from './Componentes/platillo-aleatorio/pla
 
 export const routes: Routes = [
 
-  {path: '' , component: AppComponent},
-  {path: '', component: InfoPlatilloComponent},
-  {path: '', component: FiltroPlatilloComponent},
-  {path: '', component: PlatilloAleatorioComponent}
+  {path: 'Home' , component: AppComponent},
+  {path: 'InfoPlatillo', component: InfoPlatilloComponent},
+  {path: 'FiltroPlatillo', component: FiltroPlatilloComponent},
+  {path: 'PlatilloAleatorio', component: PlatilloAleatorioComponent}
 ];
