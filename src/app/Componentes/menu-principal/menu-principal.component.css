@@ -1,0 +1,38 @@
+header{
+  padding: 0;
+  margin: 0;
+}
+
+.menuP {
+    height: 100px;
+    background-color: rgb(41, 39, 39);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 20px;
+
+}
+
+.menuP h1 {
+    color: white;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.menuP img {
+    height: 80px;
+    vertical-align: middle;
+    border-radius: 50%;
+}
+
+.navegacion ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.navegacion li {
+    color: bisque;
+    cursor: pointer;
+}
