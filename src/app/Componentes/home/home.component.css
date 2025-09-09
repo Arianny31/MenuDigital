@@ -1,0 +1,15 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+.menuBotones{
+  display: grid;
+  grid-row: 1fr 1fr 1fr;
+  position: relative;
+}
+button{
+  width: 20%;
+  height: 25px;
+  margin: 10px;
+  border-radius: 5px;
+}

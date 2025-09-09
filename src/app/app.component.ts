@@ -10,5 +10,11 @@ import { MenuPrincipalComponent } from "./Componentes/menu-principal/menu-princi
   styleUrl: './app.component.css'
 })
 export class AppComponent {
- 
+
+  // platillo: string =""
+  // constructor (private PlatilloInfoService: platilloClase){}
+
+  // ngOnInit(){
+  //   this.platillo = this.PlatilloInfoService.getPlatillo()
+
 }
