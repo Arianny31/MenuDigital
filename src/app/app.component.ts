@@ -29,7 +29,7 @@ export class AppComponent {
     this.img = imageUrl;
   });
 
-  this.filtroPlatilloService.getFiltroPlatillo().subscribe(data=>{
+  this.filtroPlatilloService.getFiltroPlatillo(this.platillo).subscribe(data=>{
     const imageUrl = data.meals[0].strMealThumb;
     this.img = imageUrl;
   });

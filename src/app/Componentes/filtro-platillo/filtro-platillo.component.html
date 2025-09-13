@@ -1,2 +1,15 @@
-<p>filtro-platillo works!</p>
+<body>
+  <input type="text" [(ngModel)]="platillo" (input)="buscarPlatillo()"  placeholder="Buscar platillos..." />
+
+    @if(platillos.length > 0){
+      @for (p of platillos; track $index) {
+        <img [src]="p.strMealThumb" alt=p.strMeal>
+        <h3>{{p.strMeal}}</h3>
+        <p>Ingrediente: {{p.strIngredient1}}</p>
+        <p>Peso: {{p.strMeasure1}}</p>
+      }
+    }
+
+
+</body>
 
