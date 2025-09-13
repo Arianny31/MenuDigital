@@ -1,5 +1,8 @@
 <body>
-  <label for="">Platillo:</label>
-  <input type="text">
-  <button (click)="ShowImg()">Buscar</button>
+  <input type="text" [(ngModel)]="platillo" placeholder="Buscar platillo..." />
+
+  <button (click)="buscarPlatillo()"> Buscar</button>
+  @if (activo) {
+    <img  [src]="img" alt="Imagen del platillo" />
+  }
 </body>

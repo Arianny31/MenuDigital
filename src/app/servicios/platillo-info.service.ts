@@ -9,7 +9,9 @@ export class PlatilloInfoService {
 
   constructor(private http: HttpClient) {}
 
-  getPlatillo(): Observable <any> {
-    return this.http.get("https://themealdb.com/api/json/v1/1/search.php?s=Arrabiata")
-  }
+getPlatilloPorNombre(nombre: string) {
+  return this.http.get<any>(`https://www.themealdb.com/api/json/v1/1/search.php?s=${nombre}`);
 }
+
+}
+
