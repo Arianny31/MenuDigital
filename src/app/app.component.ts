@@ -15,6 +15,7 @@ import {PlatilloAleatorioService} from "./servicios/platillo-aleatorio.service"
 export class AppComponent {
   img: string='';
 
+
   constructor(private platilloInfoService: PlatilloInfoService,
         private filtroPlatilloService: FiltroPlatilloService,
         private platilloAleatorioService: PlatilloAleatorioService
@@ -22,16 +23,18 @@ export class AppComponent {
 
   ngOnInit(){
    this.platilloInfoService.getPlatillo().subscribe(data => {
-    console.log(data);
-    this.img=data.message;
+    const imageUrl = data.meals[0].strMealThumb;
+    this.img = imageUrl;
   });
 
   this.filtroPlatilloService.getFiltroPlatillo().subscribe(data=>{
-    console.log(data);
+    const imageUrl = data.meals[0].strMealThumb;
+    this.img = imageUrl;
   });
 
   this.platilloAleatorioService.getPlatilloAleatorio().subscribe(data=> {
-    console.log(data);
+    const imageUrl = data.meals[0].strMealThumb;
+    this.img = imageUrl;
   })
 
 }
