@@ -4,6 +4,7 @@ import { MenuPrincipalComponent } from "./Componentes/menu-principal/menu-princi
 import {PlatilloInfoService} from "./servicios/platillo-info.service"
 import {FiltroPlatilloService} from "./servicios/filtro-platillo.service"
 import {PlatilloAleatorioService} from "./servicios/platillo-aleatorio.service"
+import { NgModel } from '@angular/forms';
 
 
 @Component({
@@ -14,6 +15,7 @@ import {PlatilloAleatorioService} from "./servicios/platillo-aleatorio.service"
 })
 export class AppComponent {
   img: string='';
+  platillo: string='';
 
 
   constructor(private platilloInfoService: PlatilloInfoService,
@@ -22,7 +24,7 @@ export class AppComponent {
   ) {}
 
   ngOnInit(){
-   this.platilloInfoService.getPlatillo().subscribe(data => {
+   this.platilloInfoService.getPlatilloPorNombre(this.platillo).subscribe(data => {
     const imageUrl = data.meals[0].strMealThumb;
     this.img = imageUrl;
   });
