@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { InfoPlatilloComponent } from "../info-platillo/info-platillo.component";
 
 @Component({
   selector: 'app-home',

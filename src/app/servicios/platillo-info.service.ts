@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class PlatilloInfoService {
 
-  // constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
-  //  async getPlatillo(): Observable <any> {
-  //     return this.http.get("https://themealdb.com/api/json/v1/1/search.php?s=Arrabiata")
-  //   }
+  getPlatillo(): Observable <any> {
+    return this.http.get("https://themealdb.com/api/json/v1/1/search.php?s=Arrabiata")
+  }
 }

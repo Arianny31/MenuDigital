@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { MenuPrincipalComponent } from "../menu-principal/menu-principal.component";
 
 @Component({
   selector: 'app-filtro-platillo',
-  imports: [MenuPrincipalComponent],
+  imports: [],
   templateUrl: './filtro-platillo.component.html',
   styleUrl: './filtro-platillo.component.css'
 })
