@@ -1,0 +1,64 @@
+
+h2{
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #C4624A;
+}
+input[type="search"] {
+  display: block;
+  margin: 0 auto ;
+  padding: 10px;
+  width: 50%;
+  max-width: 400px;
+  border: 1px solid #C4624A;
+  border-radius: 5px;
+  font-size: 16px;
+}
+input[type="search"]:focus {
+  outline: none;
+  border-color: #A0522D;
+  box-shadow: 0 0 5px rgba(160, 82, 45, 0.5);
+}
+.cont {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Estilos para cada tarjeta individual */
+.tarjeta-platillo {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.tarjeta-platillo:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta-platillo .imagen {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* Estilos para el contenedor de detalles de la tarjeta */
+.detalles {
+  padding: 15px;
+}
+
+.detalles h3 {
+  margin-top: 0;
+  font-size: 1.2em;
+  color: #C4624A;
+}
+
+.detalles p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #555;
+}
