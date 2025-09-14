@@ -1,8 +1,15 @@
 <body>
-  <input type="text" [(ngModel)]="platillo"  placeholder="Buscar platillo..." />
+
+  <h2>Buscar tu Platillo favorito</h2>
+  <input type="search" [(ngModel)]="platillo"  placeholder="Buscar platillo..." />
 
   <button (click)="buscarPlatillo()"> Buscar</button>
-  @if (activo) {
-    <img  [src]="img" alt="Imagen del platillo" />
-  }
+  <div class="info-platillo">
+     @if (activo) {
+    <img  class="imagen" [src]="img" alt="Imagen del platillo" />
+    <h3 class="nombre">{{ nombre }}</h3>
+    <p class="info"><strong> Instrucciones:</strong> {{ instrucciones }}</p>
+    }
+  </div>
+
 </body>

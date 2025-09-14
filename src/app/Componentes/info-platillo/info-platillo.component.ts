@@ -11,6 +11,8 @@ import { FormsModule } from '@angular/forms';
 export class InfoPlatilloComponent {
   @Input() platillo: string = '';
   img: string = '';
+  nombre: string = '';
+  instrucciones: string = '';
   activo: boolean = false;
 
   constructor(private platilloInfoService: PlatilloInfoService) {}
@@ -20,7 +22,8 @@ export class InfoPlatilloComponent {
       this.platilloInfoService.getPlatilloPorNombre(this.platillo).subscribe(data => {
         if (data.meals && data.meals.length > 0) {
           this.img = data.meals[0].strMealThumb;
-          console.log(this.img);
+          this.nombre = data.meals[0].strMeal;
+          this.instrucciones = data.meals[0].strInstructions; 
           this.activo = true;
         } else {
           this.img = '';

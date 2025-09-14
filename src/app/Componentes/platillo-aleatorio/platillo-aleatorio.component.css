@@ -71,6 +71,4 @@ body {
   background-color: #a34e38;
 }
 
-h1, .eslogan {
-  display: none; /* Ocultamos los elementos que no son parte de la tarjeta */
-}
+
