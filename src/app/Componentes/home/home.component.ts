@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { InfoPlatilloComponent } from "../info-platillo/info-platillo.component";
+import { PlatilloAleatorioService } from '../../servicios/platillo-aleatorio.service';
 
 @Component({
   selector: 'app-home',
@@ -10,16 +10,34 @@ import { InfoPlatilloComponent } from "../info-platillo/info-platillo.component"
 })
 export class HomeComponent {
 
-  constructor(private router: Router){}
+  imagenesAleatorias: string[] = [];
 
-  GoToBuscar(){
-    this.router.navigate(['/InfoPlatillo'])
+  constructor(
+    private router: Router,
+    private platilloAleatorioService: PlatilloAleatorioService
+  ) {}
+
+  GoToBuscar() {
+    this.router.navigate(['/InfoPlatillo']);
   }
 
-   GoToFiltrar(){
-    this.router.navigate(['/FiltroPlatillo'])
+  GoToFiltrar() {
+    this.router.navigate(['/FiltroPlatillo']);
   }
-   GoToAleatorio(){
-    this.router.navigate(['/PlatilloAleatorio'])
+
+  GoToAleatorio() {
+    this.router.navigate(['/PlatilloAleatorio']);
+  }
+
+  ngOnInit() {
+    for (let i = 0; i < 6; i++) {
+      this.platilloAleatorioService.getPlatilloAleatorio().subscribe(data => {
+          const imageUrl = data.meals[0].strMealThumb;
+          this.imagenesAleatorias.push(imageUrl);
+
+      });
+    }
   }
 }
+
+

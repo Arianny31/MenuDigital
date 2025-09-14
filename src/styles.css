@@ -1,1 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #F3ECCB;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+footer{
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+  background-color: #2F4538;
+  height: 90px;
+}

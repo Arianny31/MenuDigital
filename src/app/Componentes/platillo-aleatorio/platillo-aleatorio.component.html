@@ -1,14 +1,16 @@
 <body>
-  <h1>Platillo aleatorio</h1>
-  <p>No te quedes con el antojo, pide.</p>
-
-  <h2>{{nombre}}</h2>
-  <img [src]="img" alt="Imagen del platillo" />
-  <div class="detalles">
-    <p><strong>Ingredientes:</strong> {{ingrediente1}}</p>
-    <p><strong>Cantidad:</strong> {{medida1}}</p>
-    <p><strong>Instrucciones:</strong> {{instrucciones}}</p>
+  <div class="card-container">
+    <div class="image-container">
+      <img [src]="img" alt="Imagen del platillo" />
+    </div>
+    <div class="details-container">
+      <h2 class="nombre">{{nombre}}</h2>
+      <div class="detalles">
+        <p><strong>Ingredientes:</strong> {{ingrediente1}}</p>
+        <p><strong>Cantidad:</strong> {{medida1}}</p>
+        <p><strong>Instrucciones:</strong> {{instrucciones}}</p>
+      </div>
+      <button (click)="CambiarPlatillo()">Cambiar platillo</button>
+    </div>
   </div>
-
-  <button (click)="CambiarPlatillo()">Cambiar platillo</button>
 </body>

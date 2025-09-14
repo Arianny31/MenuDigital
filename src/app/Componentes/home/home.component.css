@@ -1,15 +1,71 @@
-*{
-  margin: 0;
-  padding: 0;
+
+.container{
+  display: flex;
+  gap: 50px;
 }
-.menuBotones{
-  display: grid;
-  grid-row: 1fr 1fr 1fr;
-  position: relative;
+
+h1{
+  text-align: center;
+  margin-top: 20px;
+  font-size: 40px;
+  color: #C4624A;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
-button{
-  width: 20%;
-  height: 25px;
+.menuBotones {
+  flex: 1;
+  flex-direction: row;
+  margin: 20px 25%;
+}
+
+button {
+  width: 200px;
+  height: 50px;
   margin: 10px;
   border-radius: 5px;
+  background-color: #C4624A;
+  font-size: 20px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+button:hover{
+  background-color: #A0522D;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+.info{
+  margin: 20px 10%;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 20px 0 ;
+}
+.galeria .item {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.galeria img{
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  opacity: 0.8;
+  margin: 1px;
+}
+.loading {
+  text-align: center;
+  font-size: 22px;
+  color: #C4624A;
+  margin: 40px 0;
+}
+
+.galeria img:hover{
+  opacity: 1;
 }

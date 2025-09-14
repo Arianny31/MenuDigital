@@ -1,22 +1,12 @@
-header{
-  padding: 0;
-  margin: 0;
-}
 
 .menuP {
   height: 100px;
-  background-color: rgb(41, 39, 39);
+  background-color:#2F4538;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   padding: 0 20px;
-
-}
-
-.menuP h1 {
-  color: white;
-  margin-left: 10px;
-  display: inline-block;
+  margin: 0;
 }
 
 .logo{
@@ -26,15 +16,16 @@ header{
 }
 
 .navegacion ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    justify-content: flex-end;
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
 }
 
 .navegacion li a {
-    color: bisque;
-    cursor: pointer;
-    text-decoration: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
 
 }
