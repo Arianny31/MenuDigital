@@ -1,8 +1,5 @@
 <html>
-
 <body>
-
-
 <h1>Menu Digital</h1>
 <div class="contenedor">
   <section class="menuBotones">
@@ -17,8 +14,10 @@
 
 <section class="galeria">
 
-  @for (item of imagenesAleatorias; track $index) {
-  <img class="item" [src]="item" alt="Platillo Aleatorio">
+  @if (!cargando){
+     @for (item of imagenesAleatorias; track $index) {
+    <img class="item" [src]="item" alt="Platillo Aleatorio">
+    }
   }
 
 </section>

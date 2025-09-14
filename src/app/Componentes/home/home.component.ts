@@ -11,6 +11,8 @@ import { PlatilloAleatorioService } from '../../servicios/platillo-aleatorio.ser
 export class HomeComponent {
 
   imagenesAleatorias: string[] = [];
+  intervalId: any;
+  cargando: boolean = false;
 
   constructor(
     private router: Router,
@@ -30,12 +32,31 @@ export class HomeComponent {
   }
 
   ngOnInit() {
+    this.cargarImagenes();
+    this.intervalId = setInterval(() => {
+      this.cargarImagenes();
+    }, 20000); // Recarga cada   20 segundos
+  }
+
+  cargarImagenes() {
+    this.cargando = true;
+    this.imagenesAleatorias = [];
+    let cargadas = 0;
     for (let i = 0; i < 6; i++) {
       this.platilloAleatorioService.getPlatilloAleatorio().subscribe(data => {
-          const imageUrl = data.meals[0].strMealThumb;
-          this.imagenesAleatorias.push(imageUrl);
-
+        const imageUrl = data.meals[0].strMealThumb;
+        this.imagenesAleatorias.push(imageUrl);
+        cargadas++;
+        if (cargadas === 6) {
+          this.cargando = false;
+        }
       });
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
     }
   }
 }
