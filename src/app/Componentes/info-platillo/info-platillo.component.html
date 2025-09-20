@@ -1,16 +1,19 @@
-<body>
+<h2>Busca platillo por nombre</h2>
+<input type="search" [(ngModel)]="platillo" placeholder="Escribe el nombre del platillo">
+<button (click)="buscarPlatillo()">Buscar</button>
 
- 
-  <h2>Buscar tu Platillo favorito</h2>
-  <input type="search" [(ngModel)]="platillo"  placeholder="Buscar platillo..." />
-
-  <button (click)="buscarPlatillo()"> Buscar</button>
-  <div class="info-platillo">
-     @if (activo) {
-    <img  class="imagen" [src]="img" alt="Imagen del platillo" />
-    <h3 class="nombre">{{ nombre }}</h3>
-    <p class="info"><strong> Instrucciones:</strong> {{ instrucciones }}</p>
+<div class="contenedor">
+  @if(activo){
+    @for(p of platillos; track $index){
+      <div class="info-platillo">
+        <div class="imagen">
+          <img [src]="p.strMealThumb" alt="{{p.strMeal}}">
+        </div>
+        <div class="info">
+          <span class="nombre">{{p.strMeal}}</span>
+          <p>{{p.strInstructions}}</p>
+        </div>
+      </div>
     }
-  </div>
-
-</body>
+  }
+</div>
