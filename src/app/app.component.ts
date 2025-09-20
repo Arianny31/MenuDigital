@@ -5,11 +5,12 @@ import {PlatilloInfoService} from "./servicios/platillo-info.service"
 import {FiltroPlatilloService} from "./servicios/filtro-platillo.service"
 import {PlatilloAleatorioService} from "./servicios/platillo-aleatorio.service"
 import { NgModel } from '@angular/forms';
+import { HomeComponent } from "./Componentes/home/home.component";
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MenuPrincipalComponent],
+  imports: [RouterOutlet, MenuPrincipalComponent, HomeComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

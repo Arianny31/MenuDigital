@@ -1,9 +1,15 @@
 <body>
   <h2>Busca tu platillo, segun su primera letra</h2>
-  <input type="search" [(ngModel)]="platillo" (input)="buscarPlatillo()" placeholder="Buscar platillos..." />
+ <div class="letras">
+  @for (letra of letras; track $index) {
+    <button (click)="buscarPorLetra(letra)">
+      {{ letra }}
+    </button>
+  }
+</div>
 
   <div class="cont">
-    @if(platillos.length > 0) {
+    @if (platillos.length > 0) {
       @for (p of platillos; track $index) {
         <div class="tarjeta-platillo">
           <img class="imagen" [src]="p.strMealThumb" alt="{{p.strMeal}}">
@@ -14,6 +20,10 @@
           </div>
         </div>
       }
+    } @else if (buscado) {
+      <div class="mensaje-error">
+        No hay platillo con esa letra.
+      </div>
     }
   </div>
 </body>

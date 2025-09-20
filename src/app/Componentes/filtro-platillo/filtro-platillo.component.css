@@ -5,21 +5,40 @@ h2{
   margin-bottom: 10px;
   color: #C4624A;
 }
-input[type="search"] {
-  display: block;
-  margin: 0 auto ;
-  padding: 10px;
-  width: 50%;
-  max-width: 400px;
-  border: 1px solid #C4624A;
+.letras {
+  font-family: 'Arial', sans-serif;
+  background-color: #F5F5DC;
+  color: #333;
+  padding: 20px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr); /* 7 columnas, ajusta según prefieras */
+  gap: 10px;
+}
+.letras button{
+  background-color: #C4624A;
+  color: white;
+  border: none;
+  padding: 10px 15px;
   border-radius: 5px;
-  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  margin: 5px;
 }
-input[type="search"]:focus {
-  outline: none;
-  border-color: #A0522D;
-  box-shadow: 0 0 5px rgba(160, 82, 45, 0.5);
+.letras button:hover {
+  background-color: #A0522D;
+  transform: translateY(-2px);
 }
+.mensaje-error{
+  text-align: center;
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 1.2em;
+  
+}
+
 .cont {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

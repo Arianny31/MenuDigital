@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Input } from '@angular/core';
 import { FiltroPlatilloService } from '../../servicios/filtro-platillo.service';
 import { FormsModule } from '@angular/forms';
 
@@ -10,38 +9,29 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './filtro-platillo.component.css'
 })
 export class FiltroPlatilloComponent {
-   @Input() platillo: string = '';
     img: string = '';
     platillos: any[] = [];
+    letras: string[] = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    buscado: boolean = false;
 
   constructor(private filtroPlatilloService: FiltroPlatilloService) {}
 
-  buscarPlatillo() {
-    if (this.platillo.trim().length > 0) {
-      this.filtroPlatilloService.getFiltroPlatillo(this.platillo).subscribe(data => {
+  buscarPorLetra(letra: string) {
+    if (letra.trim().length > 0) {
+      this.buscado = true;
+      this.filtroPlatilloService.getFiltroPlatillo(letra).subscribe(data => {
         if (data.meals && data.meals.length > 0) {
-          this.platillos = data.meals;;
+          this.platillos = data.meals;
           console.log(this.platillos);
         } else {
           this.platillos = [];
         }
       });
-  }
-
-  /*constructor(private filtroPlatilloService: FiltroPlatilloService) {}
-
-  buscarPlatillo() {
-    if (this.platillo.trim().length > 0) {
-      this.filtroPlatilloService.getFiltroPlatillo(this.platillo).subscribe(data => {
-        if (data.meals && data.meals.length > 0) {
-          this.img = data.meals[0].strMealThumb;
-          console.log(this.img);
-        } else {
-          this.img = '';
-        }
-      });
+    } else {
+      this.platillos = []
     }
-  }*/
   }
+
 }
+
 
